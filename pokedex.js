@@ -1,0 +1,860 @@
+document.addEventListener("DOMContentLoaded", function () {
+  var cambios = {
+    "Montanas": "Monta\u00f1as",
+    "Turkis": "T\u00fcrkis"
+  };
+
+  var contenedores = document.querySelectorAll(".pkdx-wrap");
+
+  contenedores.forEach(function (contenedor) {
+    var walker = document.createTreeWalker(
+      contenedor,
+      NodeFilter.SHOW_TEXT,
+      null,
+      false
+    );
+
+    var nodo;
+
+    while ((nodo = walker.nextNode())) {
+      for (var original in cambios) {
+        nodo.nodeValue = nodo.nodeValue.replace(
+          new RegExp(original, "g"),
+          cambios[original]
+        );
+      }
+    }
+  });
+});
+;
+(function () {
+
+  function obtenerNombreSprite(nombre) {
+
+   const equivalencias = {
+
+  // Pokemon Paradoja
+  "reptalada": "slither-wing",
+  "furioseta": "brute-bonnet",
+  "ferroverdor": "iron-leaves",
+  "colmilargo": "great-tusk",
+  "bellibot": "iron-bundle",
+  "ferrodada": "iron-treads",
+  "electrofuria": "raging-bolt",
+  "ferropuas": "iron-thorns",
+  "pelarena": "sandy-shocks",
+  "bramaluna": "roaring-moon",
+  "colagrito": "scream-tail",
+  "ferrocuello": "iron-jugulis",
+  "ferropaladin": "iron-valiant",
+  "ferropalmas": "iron-hands",
+  "ferropolilla": "iron-moth",
+  "ferrosaco": "iron-boulder",
+  "ferrotesta": "iron-crown",
+  "flamariete": "gouging-fire",
+  "melenaleteo": "flutter-mane",
+  "ondulagua": "walking-wake",
+
+  // Nombres especiales
+  "porygonz": "porygon-z",
+  "farfetch'd": "farfetchd",
+  "sirfetch'd": "sirfetchd",
+  "mr. mime": "mr-mime",
+  "mr. rime": "mr-rime",
+  "mime jr.": "mime-jr",
+  "mr. mime galar": "mr-mime-galar",
+  "nidoran hembra": "nidoran-f",
+  "nidoran macho": "nidoran-m",
+  "victreebell": "victreebel",
+
+  // Darmanitan
+  "darmanitan daruma": "darmanitan-zen",
+  "darmanitan galar daruma": "darmanitan-galar-zen",
+
+  // Oricorio
+  "oricorio estilo animado": "oricorio-pom-pom",
+"oricorio estilo apasionado": "oricorio",
+  "oricorio estilo placido": "oricorio-pau",
+  "oricorio estilo refinado": "oricorio-sensu",
+
+  // Rotom
+  "rotom forma calor": "rotom-heat",
+  "rotom forma corte": "rotom-mow",
+  "rotom forma frio": "rotom-frost",
+  "rotom forma lavado": "rotom-wash",
+  "rotom forma ventilador": "rotom-fan",
+
+  // Tauros de Paldea
+"tauros paldea agua": "tauros-paldea-aqua-breed",
+"tauros paldea fuego": "tauros-paldea-blaze-breed",
+"tauros paldea lucha": "tauros-paldea-combat-breed",
+
+  // Wormadam
+  "wormadam tronco arena": "wormadam-sandy",
+  "wormadam tronco basura": "wormadam-trash",
+"wormadam tronco planta": "wormadam",
+
+  // Squawkabilly
+"squawkabilly": "squawkabilly-green-plumage",
+
+};
+
+    const clave = nombre.toLowerCase().trim()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+
+    return equivalencias[clave] ||
+      clave.replace(/\s+/g, "-");
+
+  }
+
+
+  window.pkdxObtenerNombreSprite = obtenerNombreSprite;
+
+  function probarSprites() {
+
+    document.querySelectorAll(".pkdx-list").forEach(function (lista) {
+
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "pkdx-toggle-sprites";
+      boton.textContent = "Ver sprites";
+
+      let contenedor = null;
+
+      boton.addEventListener("click", function () {
+
+        if (!contenedor) {
+
+          contenedor = document.createElement("div");
+          contenedor.className = "pkdx-sprites-test";
+
+          const nombres = lista.textContent
+            .trim()
+            .split(/\s+-\s+/);
+
+          nombres.forEach(function (nombre) {
+
+            const ficha = document.createElement("div");
+            const imagen = document.createElement("img");
+            const texto = document.createElement("span");
+
+            imagen.width = 68;
+            imagen.height = 56;
+imagen.loading = "lazy";
+
+imagen.addEventListener("load", function () {
+  imagen.classList.add("pkdx-sprite-loaded");
+});            imagen.alt = nombre;
+
+imagen.onerror = function () {
+  imagen.style.visibility = "hidden";
+  ficha.classList.add("pkdx-sprite-missing");
+
+  window.pkdxSpritesFaltantes =
+    window.pkdxSpritesFaltantes || new Set();
+
+  window.pkdxSpritesFaltantes.add(nombre);
+
+  console.warn("Sprite faltante:", nombre);
+};
+
+            imagen.src =
+              "https://raw.githubusercontent.com/darknesspwnsu/pokesprite-v2/main/pokemon/regular/" +
+              obtenerNombreSprite(nombre) + ".png";
+
+            texto.textContent = nombre;
+
+            ficha.appendChild(imagen);
+            ficha.appendChild(texto);
+            contenedor.appendChild(ficha);
+
+          });
+
+          boton.after(contenedor);
+
+        }
+
+        const mostrar = lista.style.display !== "none";
+
+        lista.style.display = mostrar ? "none" : "";
+        contenedor.style.display = mostrar ? "grid" : "none";
+
+        boton.textContent = mostrar
+          ? "Ver lista"
+          : "Ver sprites";
+
+      });
+
+      lista.after(boton);
+
+    });
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded", probarSprites
+    );
+  } else {
+    probarSprites();
+  }
+
+})();
+;
+(function () {
+
+  function iniciarNavegacion() {
+
+    const menu = document.getElementById("pkdx-city-nav");
+    const ciudades = document.querySelectorAll(".pkdx-card");
+
+    if (!menu || !ciudades.length) return;
+
+    menu.innerHTML = "";
+
+    ciudades.forEach(function (ciudad, indice) {
+
+      const boton = document.createElement("button");
+
+      boton.type = "button";
+      boton.className = "pkdx-city-btn";
+
+      boton.innerHTML =
+        '<i class="fa-solid fa-location-dot"></i>' +
+        '<span></span>' +
+        '<i class="fa-solid fa-chevron-right"></i>';
+
+boton.querySelector("span").textContent = ciudad.id;
+
+const cantidad = Array.from(
+  ciudad.querySelectorAll(".pkdx-list")
+).reduce(function (total, lista) {
+
+  return total + lista.textContent
+    .trim()
+    .split(/\s+-\s+/)
+    .filter(Boolean).length;
+
+}, 0);
+
+const contador = document.createElement("small");
+
+contador.className = "pkdx-city-count";
+contador.textContent = cantidad;
+
+boton.insertBefore(contador, boton.lastElementChild);
+      boton.addEventListener("click", function () {
+
+        ciudades.forEach(function (card) {
+          card.style.display = "none";
+        });
+
+        menu.querySelectorAll(".pkdx-city-btn").forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+
+        ciudad.style.display = "flex";
+        boton.classList.add("active");
+
+      });
+
+      menu.appendChild(boton);
+
+      if (indice === 0) {
+        boton.click();
+      } else {
+        ciudad.style.display = "none";
+      }
+
+    });
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarNavegacion);
+  } else {
+    iniciarNavegacion();
+  }
+
+})();
+;
+(function () {
+
+  function actualizarEstadisticas() {
+
+    const ciudades = document.querySelectorAll(".pkdx-card");
+    const zonas = document.querySelectorAll(".pkdx-zone");
+    const listas = document.querySelectorAll(".pkdx-list");
+
+    const total = Array.from(listas).reduce(function (suma, lista) {
+
+      return suma + lista.textContent
+        .trim()
+        .split(/\s+-\s+/)
+        .filter(Boolean).length;
+
+    }, 0);
+
+    document.getElementById("pkdx-stat-cities").textContent =
+      ciudades.length;
+
+    document.getElementById("pkdx-stat-zones").textContent =
+      zonas.length;
+
+    document.getElementById("pkdx-stat-pokemon").textContent =
+      total;
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded", actualizarEstadisticas
+    );
+  } else {
+    actualizarEstadisticas();
+  }
+
+})();
+;
+(function () {
+
+  function iniciarBuscador() {
+
+    const input = document.getElementById("pkdx-search-input");
+    const resultados = document.getElementById("pkdx-search-results");
+    const limpiar = document.getElementById("pkdx-search-clear");
+
+    if (!input || !resultados || !limpiar) return;
+
+    const registros = [];
+
+    function normalizar(texto) {
+      return texto.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    document.querySelectorAll(".pkdx-card").forEach(function (ciudad) {
+
+      ciudad.querySelectorAll(".pkdx-zone").forEach(function (zona) {
+
+        const titulo = zona.querySelector(".pkdx-zone-title");
+        const lista = zona.querySelector(".pkdx-list");
+
+        if (!titulo || !lista) return;
+
+        const nombreZona = titulo.textContent.trim();
+
+        lista.textContent.trim()
+          .split(/\s+-\s+/)
+          .filter(Boolean)
+          .forEach(function (nombre) {
+
+            registros.push({
+              nombre: nombre.trim(),
+              ciudad: ciudad.id,
+              zona: nombreZona,
+              elemento: zona,
+              busqueda: normalizar(
+                nombre + " " + ciudad.id + " " + nombreZona
+              )
+            });
+
+          });
+
+      });
+
+    });
+
+    function cerrarResultados() {
+      resultados.hidden = true;
+      resultados.innerHTML = "";
+    }
+
+    function buscar() {
+
+      const consulta = normalizar(input.value);
+
+      resultados.innerHTML = "";
+
+      if (consulta.length < 2) {
+        cerrarResultados();
+        return;
+      }
+
+      const coincidencias = registros.filter(function (registro) {
+        return registro.busqueda.includes(consulta);
+      });
+
+      resultados.hidden = false;
+
+      const resumen = document.createElement("div");
+      resumen.className = "pkdx-search-summary";
+
+      resumen.textContent = coincidencias.length
+        ? coincidencias.length + " resultados encontrados"
+        : "No se encontraron resultados";
+
+      resultados.appendChild(resumen);
+
+      coincidencias.slice(0, 40).forEach(function (registro) {
+
+        const ficha = document.createElement("button");
+        ficha.type = "button";
+        ficha.className = "pkdx-search-result";
+
+        const imagen = document.createElement("img");
+
+        imagen.width = 68;
+        imagen.height = 56;
+        imagen.loading = "lazy";
+        imagen.alt = "";
+
+        imagen.src =
+          "https://raw.githubusercontent.com/darknesspwnsu/pokesprite-v2/main/pokemon/regular/" +
+          window.pkdxObtenerNombreSprite(registro.nombre) +
+          ".png";
+
+        imagen.onerror = function () {
+          imagen.style.visibility = "hidden";
+        };
+
+        const informacion = document.createElement("div");
+        informacion.className = "pkdx-search-info";
+
+        const nombre = document.createElement("strong");
+        nombre.textContent = registro.nombre;
+
+        const ubicacion = document.createElement("small");
+        ubicacion.textContent =
+          registro.ciudad + " \u00B7 " + registro.zona;
+
+        informacion.appendChild(nombre);
+        informacion.appendChild(ubicacion);
+
+        const flecha = document.createElement("i");
+        flecha.className = "fa-solid fa-chevron-right";
+
+        ficha.appendChild(imagen);
+        ficha.appendChild(informacion);
+        ficha.appendChild(flecha);
+
+        ficha.addEventListener("click", function () {
+
+          document.querySelectorAll(".pkdx-city-btn").forEach(function (boton) {
+
+            const texto = boton.querySelector("span");
+
+            if (texto && texto.textContent.trim() === registro.ciudad) {
+              boton.click();
+            }
+
+          });
+
+          input.value = "";
+          cerrarResultados();
+
+registro.elemento.scrollIntoView({
+  behavior: "smooth",
+  block: "center"
+});
+
+const lista = registro.elemento.querySelector(".pkdx-list");
+
+if (lista) {
+
+  const resaltadoAnterior = lista.querySelector(".pkdx-found");
+
+  if (resaltadoAnterior) {
+    resaltadoAnterior.replaceWith(
+      document.createTextNode(resaltadoAnterior.textContent)
+    );
+    lista.normalize();
+  }
+
+  const walker = document.createTreeWalker(
+    lista,
+    NodeFilter.SHOW_TEXT
+  );
+
+  let nodo;
+
+  while ((nodo = walker.nextNode())) {
+
+    const indice = nodo.textContent.indexOf(registro.nombre);
+
+    if (indice === -1) continue;
+
+    const rango = document.createRange();
+
+    rango.setStart(nodo, indice);
+    rango.setEnd(nodo, indice + registro.nombre.length);
+
+    const marca = document.createElement("span");
+    marca.className = "pkdx-found";
+
+    rango.surroundContents(marca);
+
+    setTimeout(function () {
+
+      if (marca.parentNode) {
+        marca.replaceWith(
+          document.createTextNode(marca.textContent)
+        );
+        lista.normalize();
+      }
+
+    }, 5000);
+
+    break;
+
+  }
+
+}
+
+registro.elemento.querySelectorAll(".pkdx-sprites-test > div")
+  .forEach(function (ficha) {
+
+    const nombre = ficha.querySelector("span");
+
+    if (nombre && nombre.textContent.trim() === registro.nombre) {
+
+      ficha.classList.remove("pkdx-found");
+      void ficha.offsetWidth;
+      ficha.classList.add("pkdx-found");
+
+      clearTimeout(ficha.pkdxFoundTimer);
+
+      ficha.pkdxFoundTimer = setTimeout(function () {
+        ficha.classList.remove("pkdx-found");
+      }, 5000);
+
+    }
+
+  });
+
+        });
+
+        resultados.appendChild(ficha);
+
+      });
+
+      if (coincidencias.length > 40) {
+
+        const aviso = document.createElement("div");
+        aviso.className = "pkdx-search-summary";
+
+        aviso.textContent =
+          "Mostrando 40 resultados. Especifica tu busqueda.";
+
+        resultados.appendChild(aviso);
+
+      }
+
+    }
+
+    input.addEventListener("input", buscar);
+
+    limpiar.addEventListener("click", function () {
+      input.value = "";
+      cerrarResultados();
+      input.focus();
+    });
+
+    input.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape") {
+        cerrarResultados();
+      }
+    });
+
+    document.addEventListener("click", function (evento) {
+      if (!evento.target.closest(".pkdx-searchbar")) {
+        cerrarResultados();
+      }
+    });
+
+    input.addEventListener("focus", buscar);
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded", iniciarBuscador
+    );
+  } else {
+    iniciarBuscador();
+  }
+
+})();
+;
+(function () {
+
+  function iniciarSelectorVista() {
+
+    const botones = document.querySelectorAll("[data-pkdx-view]");
+
+    if (!botones.length) return;
+
+    let vista = "lista";
+
+    try {
+      if (localStorage.getItem("pkdx-vista") === "sprites") {
+        vista = "sprites";
+      }
+    } catch (error) {}
+
+    function aplicarVista() {
+
+      botones.forEach(function (boton) {
+
+        const activo = boton.dataset.pkdxView === vista;
+
+        boton.classList.toggle("active", activo);
+        boton.setAttribute("aria-pressed", String(activo));
+
+      });
+
+      document.querySelectorAll(".pkdx-card").forEach(function (ciudad) {
+
+        if (getComputedStyle(ciudad).display === "none") return;
+
+        ciudad.querySelectorAll(".pkdx-zone").forEach(function (zona) {
+
+          const lista = zona.querySelector(".pkdx-list");
+          const boton = zona.querySelector(".pkdx-toggle-sprites");
+
+          if (!lista || !boton) return;
+
+          const spritesVisibles =
+            getComputedStyle(lista).display === "none";
+
+          if (vista === "sprites" && !spritesVisibles) {
+            boton.click();
+          }
+
+          if (vista === "lista" && spritesVisibles) {
+            boton.click();
+          }
+
+        });
+
+      });
+
+    }
+
+    botones.forEach(function (boton) {
+
+      boton.addEventListener("click", function () {
+
+        vista = boton.dataset.pkdxView;
+
+        try {
+          localStorage.setItem("pkdx-vista", vista);
+        } catch (error) {}
+
+        aplicarVista();
+
+      });
+
+    });
+
+    document.addEventListener("click", function (evento) {
+
+      if (evento.target.closest(".pkdx-city-btn")) {
+        aplicarVista();
+      }
+
+    });
+
+aplicarVista();
+document.documentElement.classList.add("pkdx-vista-lista");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded", iniciarSelectorVista
+    );
+  } else {
+    iniciarSelectorVista();
+  }
+
+})();
+;
+(function () {
+
+  const precargados = new Set();
+  const baseSprites = "https://raw.githubusercontent.com/darknesspwnsu/pokesprite-v2/main/pokemon/regular/";
+
+  let temporizador;
+  let ciclo = 0;
+
+  function precargarCiudades() {
+
+    const cicloActual = ++ciclo;
+
+    const vista = document.querySelector(
+      '[data-pkdx-view="sprites"].active'
+    );
+
+    if (!vista || document.hidden) return;
+
+    if (navigator.connection && navigator.connection.saveData) return;
+
+    const ciudades = Array.from(
+      document.querySelectorAll(".pkdx-card")
+    );
+
+    const indice = ciudades.findIndex(function (ciudad) {
+      return getComputedStyle(ciudad).display !== "none";
+    });
+
+    if (indice === -1) return;
+
+    const cercanas = [
+      ciudades[indice + 1],
+      ciudades[indice - 1],
+      ciudades[indice + 2]
+    ].filter(Boolean);
+
+    const pendientes = [];
+
+    cercanas.forEach(function (ciudad) {
+
+      ciudad.querySelectorAll(".pkdx-list").forEach(function (lista) {
+
+        lista.textContent.split(/\s+-\s+/).forEach(function (nombre) {
+
+          nombre = nombre.trim();
+
+          if (!nombre) return;
+
+          const url = baseSprites +
+            window.pkdxObtenerNombreSprite(nombre) + ".png";
+
+          if (!precargados.has(url) && !pendientes.includes(url)) {
+            pendientes.push(url);
+          }
+
+        });
+
+      });
+
+    });
+
+    function cargarTanda() {
+
+      if (cicloActual !== ciclo || document.hidden) return;
+
+      if (!document.querySelector('[data-pkdx-view="sprites"].active')) return;
+
+      const tanda = pendientes.splice(0, 4);
+
+      if (!tanda.length) return;
+
+      Promise.all(tanda.map(function (url) {
+
+        return new Promise(function (resolver) {
+
+          const imagen = new Image();
+
+          imagen.fetchPriority = "low";
+
+          imagen.onload = function () {
+            precargados.add(url);
+            resolver();
+          };
+
+          imagen.onerror = resolver;
+
+          imagen.src = url;
+
+        });
+
+      })).then(function () {
+
+        if (cicloActual === ciclo) {
+          temporizador = setTimeout(cargarTanda, 250);
+        }
+
+      });
+
+    }
+
+    cargarTanda();
+
+  }
+
+  function programarPrecarga() {
+
+    ciclo++;
+    clearTimeout(temporizador);
+
+    temporizador = setTimeout(precargarCiudades, 1200);
+
+  }
+
+  function iniciarPrecarga() {
+
+    if (typeof window.pkdxObtenerNombreSprite !== "function") return;
+
+    document.addEventListener("click", function (evento) {
+
+      if (evento.target.closest(".pkdx-city-btn, [data-pkdx-view]")) {
+        programarPrecarga();
+      }
+
+    });
+
+    programarPrecarga();
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarPrecarga);
+  } else {
+    iniciarPrecarga();
+  }
+
+})();
+;
+
+(function () {
+  const urlPokemon = "https://raw.githubusercontent.com/AlphaTsundere/PokeList/main/Lista%20de%20Pokemon.json";
+  function normalizar(nombre) {
+    return nombre.toLowerCase().trim().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[\u0027\u2019]/g, "").replace(/\s+/g, " ");
+  }
+  const equivalencias = {
+    "nidoran hembra": "nidoran\u2640", "nidoran macho": "nidoran\u2642",
+    "tauros paldea agua": "tauros paldea acuatico", "tauros paldea fuego": "tauros paldea ardiente",
+    "tauros paldea lucha": "tauros paldea", "victreebell": "victreebel", "porygonz": "porygon-z",
+    "wormadam tronco planta": "wormadam", "wormadam tronco arena": "wormadam sandy", "wormadam tronco basura": "wormadam trash",
+    "oricorio estilo animado": "oricorio pompom", "oricorio estilo apasionado": "oricorio",
+    "oricorio estilo placido": "oricorio pau", "oricorio estilo refinado": "oricorio sensu",
+    "rotom forma calor": "rotom heat", "rotom forma corte": "rotom mow", "rotom forma frio": "rotom frost",
+    "rotom forma lavado": "rotom wash", "rotom forma ventilador": "rotom fan",
+    "darmanitan daruma": "darmanitan zen", "darmanitan galar daruma": "darmanitan galarzen"
+  };
+  window.pkdxTiposPokemon = new Map();
+  window.pkdxObtenerTipos = function (nombre) {
+    const clave = normalizar(nombre);
+    return window.pkdxTiposPokemon.get(equivalencias[clave] || clave) || [];
+  };
+  window.pkdxTiposListos = fetch(urlPokemon).then(function (respuesta) {
+    if (!respuesta.ok) throw new Error("Error al cargar el JSON");
+    return respuesta.json();
+  }).then(function (pokemon) {
+    pokemon.forEach(function (entrada) {
+      if (!entrada.Nombre || !entrada.Tipo) return;
+      window.pkdxTiposPokemon.set(normalizar(entrada.Nombre), entrada.Tipo.split("/").map(normalizar));
+    });
+    if (!window.pkdxTiposPokemon.has("bellibot")) window.pkdxTiposPokemon.set("bellibot", ["hielo", "agua"]);
+    console.log("PKDX: Base de tipos cargada:", window.pkdxTiposPokemon.size);
+    return true;
+  }).catch(function (error) {
+    console.error("PKDX: Error de tipos", error);
+    return false;
+  });
+})();
