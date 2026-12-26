@@ -907,8 +907,43 @@ document.documentElement.classList.add("pkdx-vista-lista");
 
       opciones.appendChild(opcion);
 
+      opcion.setAttribute("aria-pressed", "false");
+
+opcion.addEventListener("click", function () {
+
+  opcion.classList.toggle("active");
+
+  opcion.setAttribute(
+    "aria-pressed",
+    String(opcion.classList.contains("active"))
+  );
+
+  const cantidad = opciones.querySelectorAll(".active").length;
+  const contador = document.getElementById("pkdx-filter-count");
+
+  contador.textContent = cantidad;
+  contador.hidden = cantidad === 0;
+
+});
+
     });
 
+    document.getElementById("pkdx-filter-clear")
+  .addEventListener("click", function () {
+
+    opciones.querySelectorAll(".pkdx-filter-option")
+      .forEach(function (opcion) {
+        opcion.classList.remove("active");
+        opcion.setAttribute("aria-pressed", "false");
+      });
+
+    const contador = document.getElementById("pkdx-filter-count");
+
+    contador.textContent = "0";
+    contador.hidden = true;
+
+  });
+    
     function cerrarPanel() {
       panel.hidden = true;
       boton.setAttribute("aria-expanded", "false");
