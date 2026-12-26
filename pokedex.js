@@ -1050,10 +1050,22 @@ opcion.addEventListener("click", async function () {
       boton.setAttribute("aria-expanded", "false");
     }
 
-    boton.addEventListener("click", function () {
-      panel.hidden = !panel.hidden;
-      boton.setAttribute("aria-expanded", String(!panel.hidden));
-    });
+boton.addEventListener("click", function () {
+
+  panel.hidden = !panel.hidden;
+
+  boton.setAttribute("aria-expanded", String(!panel.hidden));
+
+  if (!panel.hidden &&
+      opciones.querySelector(".pkdx-filter-option.active")) {
+
+    if (typeof window.pkdxBuscarPokemon === "function") {
+      window.pkdxBuscarPokemon();
+    }
+
+  }
+
+});
 
     document.addEventListener("click", function (evento) {
       if (!evento.target.closest(".pkdx-filter")) {
