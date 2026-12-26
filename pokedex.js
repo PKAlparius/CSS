@@ -976,6 +976,7 @@ opcion.addEventListener("click", async function () {
 
   contador.textContent = cantidad;
   contador.hidden = cantidad === 0;
+  actualizarTiposActivos();
 
   const tiposListos = await window.pkdxTiposListos;
 
@@ -1000,11 +1001,49 @@ opcion.addEventListener("click", async function () {
 
     contador.textContent = "0";
     contador.hidden = true;
+    actualizarTiposActivos();
     if (typeof window.pkdxBuscarPokemon === "function") {
   window.pkdxBuscarPokemon();
 }
 
   });
+
+    function actualizarTiposActivos() {
+
+  const contenedor = document.getElementById("pkdx-filter-active");
+
+  if (!contenedor) return;
+
+  contenedor.innerHTML = "";
+
+  const seleccionados = opciones.querySelectorAll(
+    ".pkdx-filter-option.active"
+  );
+
+  contenedor.hidden = seleccionados.length === 0;
+
+  seleccionados.forEach(function (opcion) {
+
+    const etiqueta = document.createElement("button");
+
+    etiqueta.type = "button";
+    etiqueta.className = "pkdx-active-type";
+    etiqueta.dataset.tipo = opcion.dataset.tipo;
+
+    etiqueta.innerHTML = opcion.innerHTML +
+      '<em class="fa-solid fa-xmark pkdx-remove-type"></em>';
+
+    etiqueta.title = "Quitar " + opcion.textContent.trim();
+
+    etiqueta.addEventListener("click", function () {
+      opcion.click();
+    });
+
+    contenedor.appendChild(etiqueta);
+
+  });
+
+}
     
     function cerrarPanel() {
       panel.hidden = true;
