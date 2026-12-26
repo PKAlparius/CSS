@@ -452,8 +452,45 @@ function buscar() {
         ubicacion.textContent =
           registro.ciudad + " \u00B7 " + registro.zona;
 
-        informacion.appendChild(nombre);
-        informacion.appendChild(ubicacion);
+const cabeceraNombre = document.createElement("div");
+cabeceraNombre.className = "pkdx-result-name";
+
+cabeceraNombre.appendChild(nombre);
+
+const tiposPokemon = window.pkdxObtenerTipos(registro.nombre);
+
+const iconosTipos = document.createElement("span");
+iconosTipos.className = "pkdx-result-types";
+
+tiposPokemon.forEach(function (tipo) {
+
+  const referencia = document.querySelector(
+    '.pkdx-filter-option[data-tipo="' + tipo + '"]'
+  );
+
+  if (!referencia) return;
+
+  const iconoOriginal = referencia.querySelector("em");
+
+  if (!iconoOriginal) return;
+
+  const etiqueta = document.createElement("span");
+
+  etiqueta.className = "pkdx-result-type";
+  etiqueta.dataset.tipo = tipo;
+  etiqueta.title = referencia.textContent.trim();
+  etiqueta.setAttribute("aria-label", etiqueta.title);
+
+  etiqueta.appendChild(iconoOriginal.cloneNode(true));
+
+  iconosTipos.appendChild(etiqueta);
+
+});
+
+cabeceraNombre.appendChild(iconosTipos);
+
+informacion.appendChild(cabeceraNombre);
+informacion.appendChild(ubicacion);
 
         const flecha = document.createElement("i");
         flecha.className = "fa-solid fa-chevron-right";
