@@ -373,20 +373,41 @@ boton.insertBefore(contador, boton.lastElementChild);
       resultados.innerHTML = "";
     }
 
-    function buscar() {
+    window.pkdxBuscarPokemon = buscar;
+function buscar() {
 
-      const consulta = normalizar(input.value);
+  const consulta = normalizar(input.value);
 
-      resultados.innerHTML = "";
+  const tiposSeleccionados = Array.from(
+    document.querySelectorAll(".pkdx-filter-option.active")
+  ).map(function (opcion) {
+    return opcion.dataset.tipo;
+  });
 
-      if (consulta.length < 2) {
-        cerrarResultados();
-        return;
-      }
+  resultados.innerHTML = "";
 
-      const coincidencias = registros.filter(function (registro) {
-        return registro.busqueda.includes(consulta);
-      });
+  if (consulta.length < 2 && !tiposSeleccionados.length) {
+    cerrarResultados();
+    return;
+  }
+
+  const coincidencias = registros.filter(function (registro) {
+
+    const coincideTexto =
+      consulta.length < 2 ||
+      registro.busqueda.includes(consulta);
+
+    const tiposPokemon = window.pkdxObtenerTipos
+      ? window.pkdxObtenerTipos(registro.nombre)
+      : [];
+
+    const coincideTipo = tiposSeleccionados.every(function (tipo) {
+      return tiposPokemon.includes(tipo);
+    });
+
+    return coincideTexto && coincideTipo;
+
+  });
 
       resultados.hidden = false;
 
