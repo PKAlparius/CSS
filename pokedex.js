@@ -930,7 +930,14 @@ document.documentElement.classList.add("pkdx-vista-lista");
 
       opcion.setAttribute("aria-pressed", "false");
 
-opcion.addEventListener("click", function () {
+opcion.addEventListener("click", async function () {
+
+  const seleccionados = opciones.querySelectorAll(".active");
+
+  if (!opcion.classList.contains("active") &&
+      seleccionados.length >= 2) {
+    return;
+  }
 
   opcion.classList.toggle("active");
 
@@ -944,6 +951,12 @@ opcion.addEventListener("click", function () {
 
   contador.textContent = cantidad;
   contador.hidden = cantidad === 0;
+
+  const tiposListos = await window.pkdxTiposListos;
+
+  if (tiposListos && typeof window.pkdxBuscarPokemon === "function") {
+    window.pkdxBuscarPokemon();
+  }
 
 });
 
@@ -962,6 +975,9 @@ opcion.addEventListener("click", function () {
 
     contador.textContent = "0";
     contador.hidden = true;
+    if (typeof window.pkdxBuscarPokemon === "function") {
+  window.pkdxBuscarPokemon();
+}
 
   });
     
