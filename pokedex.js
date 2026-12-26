@@ -420,7 +420,7 @@ function buscar() {
 
       resultados.appendChild(resumen);
 
-      coincidencias.slice(0, 40).forEach(function (registro) {
+     coincidencias.forEach(function (registro) {
 
         const ficha = document.createElement("button");
         ficha.type = "button";
@@ -561,18 +561,6 @@ registro.elemento.querySelectorAll(".pkdx-sprites-test > div")
         resultados.appendChild(ficha);
 
       });
-
-      if (coincidencias.length > 40) {
-
-        const aviso = document.createElement("div");
-        aviso.className = "pkdx-search-summary";
-
-        aviso.textContent =
-          "Mostrando 40 resultados. Especifica tu busqueda.";
-
-        resultados.appendChild(aviso);
-
-      }
 
     }
 
