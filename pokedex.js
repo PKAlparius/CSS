@@ -160,7 +160,7 @@ imagen.onerror = function () {
 };
 
             imagen.src =
-              "https://cdn.jsdelivr.net/gh/darknesspwnsu/pokesprite-v2@main/pokemon/regular/" +
+              "https://raw.githubusercontent.com/darknesspwnsu/pokesprite-v2/main/pokemon/regular/" +
               obtenerNombreSprite(nombre) + ".png";
 
             texto.textContent = nombre;
