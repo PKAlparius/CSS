@@ -643,13 +643,13 @@ registro.elemento.querySelectorAll(".pkdx-sprites-test > div")
 
     if (!botones.length) return;
 
-    let vista = "lista";
+let vista = "sprites";
 
-    try {
-      if (localStorage.getItem("pkdx-vista") === "sprites") {
-        vista = "sprites";
-      }
-    } catch (error) {}
+try {
+  if (localStorage.getItem("pkdx-vista") === "lista") {
+    vista = "lista";
+  }
+} catch (error) {}
 
     function aplicarVista() {
 
