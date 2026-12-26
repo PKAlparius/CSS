@@ -858,3 +858,85 @@ document.documentElement.classList.add("pkdx-vista-lista");
     return false;
   });
 })();
+
+
+/* --- SELECTOR DE TIPOS --- */
+
+(function () {
+
+  function iniciarFiltroTipos() {
+
+    const boton = document.getElementById("pkdx-filter-toggle");
+    const panel = document.getElementById("pkdx-filter-panel");
+    const opciones = document.getElementById("pkdx-filter-options");
+
+    if (!boton || !panel || !opciones) return;
+
+    const tipos = [
+      ["normal", "Normal", "fa-regular fa-circle"],
+      ["fuego", "Fuego", "fa-solid fa-fire"],
+      ["agua", "Agua", "fa-solid fa-droplet"],
+      ["planta", "Planta", "fa-solid fa-leaf"],
+      ["electrico", "El\u00E9ctrico", "fa-solid fa-bolt"],
+      ["hielo", "Hielo", "fa-solid fa-snowflake"],
+      ["lucha", "Lucha", "fa-solid fa-hand-fist"],
+      ["veneno", "Veneno", "fa-solid fa-skull-crossbones"],
+      ["tierra", "Tierra", "fa-solid fa-mountain"],
+      ["volador", "Volador", "fa-solid fa-feather"],
+      ["psiquico", "Ps\u00EDquico", "fa-solid fa-eye"],
+      ["bicho", "Bicho", "fa-solid fa-bug"],
+      ["roca", "Roca", "fa-solid fa-gem"],
+      ["fantasma", "Fantasma", "fa-solid fa-ghost"],
+      ["dragon", "Drag\u00F3n", "fa-solid fa-dragon"],
+      ["siniestro", "Siniestro", "fa-solid fa-moon"],
+      ["acero", "Acero", "fa-solid fa-shield-halved"],
+      ["hada", "Hada", "ra ra-fairy"]
+    ];
+
+    tipos.forEach(function (tipo) {
+
+      const opcion = document.createElement("button");
+
+      opcion.type = "button";
+      opcion.className = "pkdx-filter-option";
+      opcion.dataset.tipo = tipo[0];
+
+      opcion.innerHTML =
+        '<em class="' + tipo[2] + '"></em>' +
+        '<span>' + tipo[1] + '</span>';
+
+      opciones.appendChild(opcion);
+
+    });
+
+    function cerrarPanel() {
+      panel.hidden = true;
+      boton.setAttribute("aria-expanded", "false");
+    }
+
+    boton.addEventListener("click", function () {
+      panel.hidden = !panel.hidden;
+      boton.setAttribute("aria-expanded", String(!panel.hidden));
+    });
+
+    document.addEventListener("click", function (evento) {
+      if (!evento.target.closest(".pkdx-filter")) {
+        cerrarPanel();
+      }
+    });
+
+    document.addEventListener("keydown", function (evento) {
+      if (evento.key === "Escape") {
+        cerrarPanel();
+      }
+    });
+
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", iniciarFiltroTipos);
+  } else {
+    iniciarFiltroTipos();
+  }
+
+})();
