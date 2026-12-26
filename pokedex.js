@@ -1088,3 +1088,89 @@ boton.addEventListener("click", function () {
   }
 
 })();
+
+
+/* --- PREPARACION DE PORTADAS HD --- */
+
+(function () {
+
+  const portadas = new Map();
+
+  async function prepararPortada(ciudad) {
+
+    const valor = getComputedStyle(ciudad)
+      .getPropertyValue("--pkdx-city-image")
+      .trim();
+
+    const coincidencia = valor.match(
+      /url\(["']?(.*?)["']?\)/
+    );
+
+    if (!coincidencia) return;
+
+    const url = coincidencia[1];
+
+    if (portadas.has(url)) {
+      return portadas.get(url).promesa;
+    }
+
+    const imagen = new Image();
+
+    imagen.src = url;
+
+    const promesa = imagen.decode().catch(function () {});
+
+    portadas.set(url, {
+      imagen: imagen,
+      promesa: promesa
+    });
+
+    return promesa;
+
+  }
+
+  async function iniciarPortadas() {
+
+    const ciudades = Array.from(
+      document.querySelectorAll(".pkdx-card")
+    );
+
+    try {
+
+      const primera = ciudades.find(function (ciudad) {
+        return getComputedStyle(ciudad).display !== "none";
+      });
+
+      if (primera) {
+        await prepararPortada(primera);
+      }
+
+    } finally {
+
+      document.documentElement.classList.remove(
+        "pkdx-esperando-portada"
+      );
+
+    }
+
+    for (const ciudad of ciudades) {
+
+      await prepararPortada(ciudad);
+
+    }
+
+  }
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded", iniciarPortadas
+    );
+
+  } else {
+
+    iniciarPortadas();
+
+  }
+
+})();
