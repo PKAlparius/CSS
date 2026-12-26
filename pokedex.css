@@ -1,0 +1,1271 @@
+
+
+
+.pkdx-brand,
+.pkdx-search {
+  min-height: 48px;
+}
+
+/* Mantener estable la altura de la barra en escritorio */
+@media screen and (min-width: 621px) {
+  .pkdx-topbar {
+    min-height: 84px;
+  }
+}
+
+
+.pkdx-wrap,
+.pkdx-wrap * {
+  box-sizing: border-box;
+}
+
+.pkdx-hada em.ra-fairy {
+  font-size: 22px;
+  position: relative;
+  top: 5px;
+line-height:0px;
+}
+
+.pkdx-wrap {
+    width: 100%;
+left: 0px;
+    min-height: 100vh;
+    font-family: 'Nunito', Arial, sans-serif;
+    color: #10182b;
+    background: #f7f8fb;
+    top: 0px;
+    position: absolute;
+    background-image: url(https://ik.imagekit.io/PKalparius/ForoPic/fondo2.png);
+    background-blend-mode: color-burn;
+}
+
+.pkdx-wrap a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+
+/* TOPBAR */
+
+.pkdx-topbar {
+  min-height: 74px;
+  padding: 18px 45px;
+  background: #07172c;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.pkdx-brand {
+  float: left;
+  display: block;
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  line-height: 48px;
+}
+
+.pkdx-brand span {
+  vertical-align: middle;
+}
+
+.pkdx-search {
+  float: right;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: right;
+  line-height: 48px;
+}
+
+.pkdx-topbar:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.pkdx-key {
+  display: inline-block;
+  margin: 0 3px;
+  padding: 4px 10px;
+  line-height: 1;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.08);
+}
+
+/* POKEBALL */
+
+.pkdx-ball {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  margin-right: 12px;
+  border-radius: 50%;
+  position: relative;
+  background: linear-gradient(#ef233c 0 46%, #111827 46% 54%, #ffffff 54% 100%);
+  vertical-align: middle;
+}
+
+.pkdx-ball:after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  right: 13px;
+  bottom: 13px;
+  background: #ffffff;
+  border: 5px solid #111827;
+  border-radius: 50%;
+}
+
+/* HELP */
+
+.pkdx-help {
+  position: relative;
+  min-height: 188px;
+  padding: 42px 260px 38px;
+  background: #df1f2d;
+  color: #ffffff;
+  border-radius: 0 0 20px 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(126,19,31,.18);
+}
+
+.pkdx-help-text {
+  max-width: 930px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 21px;
+  line-height: 1.45;
+  font-weight: 900;
+}
+
+.pkdx-mark {
+  color: #ffe233;
+  font-weight: 900;
+}
+
+.pkdx-pika {
+  position: absolute;
+  left: 50px;
+  bottom: -6px;
+  width: 165px;
+  height: 130px;
+  background: #ffd842;
+  border-radius: 60% 60% 0 0;
+}
+
+.pkdx-pika:before,
+.pkdx-pika:after {
+  content: "";
+  position: absolute;
+  top: -56px;
+  width: 36px;
+  height: 110px;
+  border-radius: 22px 22px 12px 12px;
+  background: linear-gradient(#1f2937 0 24px, #ffd842 25px);
+}
+
+.pkdx-pika:before {
+  left: 18px;
+  transform: rotate(-31deg);
+}
+
+.pkdx-pika:after {
+  right: 18px;
+  transform: rotate(31deg);
+}
+
+/* GRID */
+
+.pkdx-grid {
+  max-width: 1434px;
+  margin: 48px auto 34px;
+  padding: 0 34px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.pkdx-grid:after {
+  display: none;
+}
+
+.pkdx-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.pkdx-content {
+  flex: 1;
+}
+
+.pkdx-actions {
+  margin-top: auto;
+}
+
+.pkdx-card {
+  width: 100%;
+  margin: 0;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(15,23,42,.16);
+  border: 1px solid rgba(15,23,42,.08);
+height: 800px;
+}
+
+.pkdx-cover {
+  height: 206px;
+  padding: 24px 28px;
+  color: #ffffff;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.pkdx-edelweiss .pkdx-cover {
+  background-image: linear-gradient(90deg, rgba(7,23,44,.78) 0%, rgba(7,23,44,.36) 45%, rgba(7,23,44,.08) 100%), url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Edelweiss.png');
+}
+
+.pkdx-asterndorf .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Asterndorf.png');
+}
+
+.pkdx-fliederheim .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Fliederheim.png');
+}
+
+.pkdx-sonnenberg .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Sonnenberg.png');
+}
+
+.pkdx-mohnstadt .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Mohnstadt.png');
+}
+
+.pkdx-lichtenstadt .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Lichtenstadt.png');
+}
+
+.pkdx-salzberg .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Salzberg.png');
+}
+
+.pkdx-graffenstein .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Graffenstein.png');
+}
+
+.pkdx-eisblumental .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Eisblumental.png');
+}
+
+.pkdx-kampfstadt .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Kampfstadt.png');
+}
+
+.pkdx-giftenstadt .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Giftenstadt.png');
+}
+
+.pkdx-schwarzhausen .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Schwarzhausen.png');
+}
+
+.pkdx-lilienheim .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Lilienheim.png');
+}
+
+.pkdx-geisterhafen .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Geisterhafen.png');
+}
+
+.pkdx-hitzenberg .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Hitzenberg.png');
+}
+
+.pkdx-drachenmaul .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Drachenmaul.png');
+}
+
+.pkdx-zaubertal .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Zaubertal.png');
+}
+
+.pkdx-retterstadt .pkdx-cover {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,23,44,.78) 0%,
+      rgba(7,23,44,.36) 45%,
+      rgba(7,23,44,.08) 100%
+    ),
+    url('https://ik.imagekit.io/PKalparius/RegionAlparius/Subforos/Retterstadt.png');
+}
+
+
+/* TITLES */
+
+.pkdx-title {
+  font-size: 29px;
+  line-height: 42px;
+  font-weight: 900;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.pkdx-title-icon {
+  display: inline-block;
+  width: 42px;
+  height: 42px;
+  margin-right: 14px;
+  line-height: 42px;
+  text-align: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1967d2;
+  font-size: 22px;
+}
+
+/* TYPES */
+
+.pkdx-types {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 24px;
+}
+
+.pkdx-type {
+  display: inline-block;
+  margin: 0 5px 8px 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 900;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgba(0,0,0,.20);
+  white-space: nowrap;
+}
+
+.pkdx-type span {
+  margin-right: 5px;
+}
+
+.pkdx-normal {
+  background: #8d929b;
+}
+
+.pkdx-fuego {
+  background: #ef2f2f;
+}
+
+.pkdx-agua {
+  background: #2385e8;
+}
+
+.pkdx-planta {
+  background: #44ad50;
+}
+
+.pkdx-electrico {
+  background: #f6c913;
+}
+
+.pkdx-hielo {
+  background: #6ed6d6;
+}
+
+.pkdx-lucha {
+  background: #c22e28;
+}
+
+.pkdx-veneno {
+  background: #9141cb;
+}
+
+.pkdx-tierra {
+  background: #c49a48;
+}
+
+.pkdx-volador {
+  background: #7da6ff;
+}
+
+.pkdx-psiquico {
+  background: #ff4f87;
+}
+
+.pkdx-bicho {
+  background: #91a119;
+}
+
+.pkdx-roca {
+  background: #b6a136;
+}
+
+.pkdx-fantasma {
+  background: #6e5896;
+}
+
+.pkdx-dragon {
+  background: #4b63e7;
+}
+
+.pkdx-siniestro {
+  background: #4f3f36;
+}
+
+.pkdx-acero {
+  background: #8c8c9e;
+}
+
+.pkdx-hada {
+  background: #f57cb3;
+}
+
+/* CONTENT */
+
+.pkdx-content {
+  padding: 26px 26px 0;
+}
+
+.pkdx-zone {
+  padding-bottom: 21px;
+  margin-bottom: 21px;
+  border-bottom: 1px solid #dfe5ef;
+}
+
+.pkdx-zone-title {
+  margin: 0 0 12px;
+  color: #1967d2;
+  font-size: 20px;
+  line-height: 34px;
+  font-weight: 900;
+}
+
+.pkdx-zone-icon {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
+  line-height: 34px;
+  text-align: center;
+  border-radius: 9px;
+  background: #1967d2;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.pkdx-list {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #121a2c;
+  font-weight: 600;
+text-align: justify;
+}
+
+/* Degradado */
+
+
+.pkdx-edelweiss .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(141,146,155,.16) 0%,
+    rgba(35,133,232,.16) 100%
+  );
+}
+
+.pkdx-asterndorf .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(141,146,155,.16) 0%,
+    rgba(125,166,255,.16) 100%
+  );
+}
+
+.pkdx-fliederheim .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(125,166,255,.16) 0%,
+    rgba(145,161,25,.16) 100%
+  );
+}
+
+.pkdx-sonnenberg .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(145,161,25,.16) 0%,
+    rgba(68,173,80,.16) 100%
+  );
+}
+
+.pkdx-mohnstadt .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(68,173,80,.16) 0%,
+    rgba(196,154,72,.16) 100%
+  );
+}
+
+.pkdx-lichtenstadt .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(196,154,72,.16) 0%,
+    rgba(246,201,19,.16) 100%
+  );
+}
+
+.pkdx-salzberg .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(246,201,19,.16) 0%,
+    rgba(182,161,54,.16) 100%
+  );
+}
+
+.pkdx-graffenstein .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(182,161,54,.16) 0%,
+    rgba(255,79,135,.16) 100%
+  );
+}
+
+.pkdx-eisblumental .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(255,79,135,.16) 0%,
+    rgba(110,214,214,.16) 100%
+  );
+}
+
+.pkdx-kampfstadt .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(110,214,214,.16) 0%,
+    rgba(194,46,40,.16) 100%
+  );
+}
+
+.pkdx-giftenstadt .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(194,46,40,.16) 0%,
+    rgba(145,65,203,.16) 100%
+  );
+}
+
+.pkdx-schwarzhausen .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(145,65,203,.16) 0%,
+    rgba(79,63,54,.16) 100%
+  );
+}
+
+.pkdx-lilienheim .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(79,63,54,.16) 0%,
+    rgba(110,88,150,.16) 100%
+  );
+}
+
+.pkdx-geisterhafen .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(110,88,150,.16) 0%,
+    rgba(35,133,232,.16) 100%
+  );
+}
+
+.pkdx-hitzenberg .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(35,133,232,.16) 0%,
+    rgba(239,47,47,.16) 100%
+  );
+}
+
+.pkdx-drachenmaul .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(239,47,47,.16) 0%,
+    rgba(75,99,231,.16) 100%
+  );
+}
+
+.pkdx-zaubertal .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(75,99,231,.16) 0%,
+    rgba(245,124,179,.16) 100%
+  );
+}
+
+.pkdx-retterstadt .pkdx-actions {
+  background: linear-gradient(
+    135deg,
+    rgba(245,124,179,.16) 0%,
+    rgba(140,140,158,.16) 100%
+  );
+}
+
+/* ACTIONS */
+
+.pkdx-actions {
+  padding: 18px 50px 20px;
+  background: #eef4ff;
+  text-align: center;
+}
+
+.pkdx-btn {
+  display: inline-block;
+  width: 46%;
+  min-height: 48px;
+  margin: 0 1%;
+  padding: 14px 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(15,23,42,.12);
+  color: #1967d2;
+  font-size: 15px;
+  font-weight: 900;
+  box-shadow: 0 5px 12px rgba(15,23,42,.08);
+}
+
+.pkdx-btn:hover {
+  background: #ffffff;
+}
+
+/* FOOTER */
+
+.pkdx-footer {
+  margin: 8px 0 36px;
+  text-align: center;
+  color: #777f8d;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.pkdx-ball-small {
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+}
+
+.pkdx-ball-small:after {
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border-width: 3px;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 980px) {
+
+  .pkdx-card {
+    float: none;
+    width: 100%;
+    margin: 0 0 28px;
+  }
+
+  .pkdx-help {
+    padding: 34px 40px;
+  }
+
+  .pkdx-pika {
+    display: none;
+  }
+
+}
+
+@media screen and (max-width: 620px) {
+
+  .pkdx-topbar {
+    padding: 18px;
+  }
+
+  .pkdx-brand,
+  .pkdx-search {
+    float: none;
+    display: block;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  .pkdx-search {
+    margin-top: 12px;
+  }
+
+  .pkdx-grid {
+    padding: 0 16px;
+    margin-top: 28px;
+  }
+
+  .pkdx-cover {
+    height: 180px;
+  }
+
+  .pkdx-title {
+    font-size: 24px;
+  }
+
+  .pkdx-btn {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+  }
+
+}
+
+
+
+/* NUEVA ESTRUCTURA DEL ATLAS */
+
+.pkdx-layout {
+  max-width: 1500px;
+  margin: 35px auto;
+  padding: 0 30px;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.pkdx-layout .pkdx-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pkdx-sidebar {
+  position: sticky;
+  top: 20px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--pkdx-surface, #ffffff);
+  color: var(--pkdx-text, #10182b);
+  border: 1px solid rgba(128,128,128,.15);
+}
+
+.pkdx-sidebar-heading {
+  font-size: 15px;
+  font-weight: 900;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(128,128,128,.15);
+}
+
+.pkdx-layout .pkdx-card {
+  min-height: 0;
+  height: auto;
+}
+
+@media screen and (max-width: 850px) {
+  .pkdx-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 16px;
+  }
+
+  .pkdx-sidebar {
+    position: static;
+  }
+}
+
+.pkdx-sprites-test {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.pkdx-sprites-test > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 2px;
+  border: 1px solid rgba(128,128,128,.2);
+  border-radius: 8px;
+}
+
+.pkdx-sprites-test img {
+  width: 68px;
+  height: 56px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.pkdx-sprites-test span {
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.pkdx-card {
+  height: auto;
+  min-height: 800px;
+}
+
+.pkdx-toggle-sprites {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 7px 14px;
+  border: 1px solid rgba(128,128,128,.25);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.pkdx-toggle-sprites:hover {
+  background: rgba(128,128,128,.1);
+}
+
+.pkdx-sprites-test > .pkdx-sprite-missing {
+  border: 1px dashed #e57373;
+}
+
+
+
+.pkdx-city-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(128,128,128,.09);
+  font-size: 10px;
+  font-weight: 800;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.pkdx-city-btn.active .pkdx-city-count {
+  background: rgba(25,103,210,.12);
+}
+
+#pkdx-city-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 12px;
+  max-height: 65vh;
+  overflow-y: auto;
+  padding-right: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128,128,128,.3) transparent;
+}
+
+#pkdx-city-nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+#pkdx-city-nav::-webkit-scrollbar-thumb {
+  background: rgba(128,128,128,.3);
+  border-radius: 10px;
+}
+
+.pkdx-city-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.pkdx-city-btn span {
+  flex: 1;
+}
+
+.pkdx-city-btn .fa-location-dot {
+  font-size: 13px;
+  opacity: .6;
+}
+
+.pkdx-city-btn .fa-chevron-right {
+  font-size: 9px;
+  opacity: .4;
+}
+
+.pkdx-city-btn:hover {
+  background: rgba(128,128,128,.08);
+}
+
+.pkdx-city-btn.active {
+  background: rgba(25,103,210,.10);
+  border-color: rgba(25,103,210,.12);
+  color: var(--pkdx-accent, #1967d2);
+  font-weight: 900;
+}
+
+.pkdx-city-btn.active i {
+  opacity: 1;
+}
+
+
+/* CABECERA DEL ATLAS REGIONAL */
+
+.pkdx-atlas-header {
+  max-width: 1500px;
+  margin: 30px auto 0;
+  padding: 0 30px;
+}
+
+.pkdx-atlas-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 35px;
+  border-radius: 18px;
+  background: var(--pkdx-hero, #07172c);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(15,23,42,.12);
+}
+
+.pkdx-atlas-intro {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pkdx-atlas-intro .pkdx-ball {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.pkdx-atlas-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .65;
+}
+
+.pkdx-atlas-intro h1 {
+  margin: 4px 0;
+  font-family: inherit;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 900;
+  color: inherit;
+}
+
+.pkdx-atlas-intro p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: .75;
+}
+
+.pkdx-atlas-stats {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.pkdx-atlas-stats > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 75px;
+  padding-left: 20px;
+  border-left: 1px solid rgba(255,255,255,.15);
+}
+
+.pkdx-atlas-stats strong {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.pkdx-atlas-stats span {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: .65;
+}
+
+@media screen and (max-width: 850px) {
+
+  .pkdx-atlas-header {
+    padding: 0 16px;
+  }
+
+  .pkdx-atlas-hero {
+    padding: 25px;
+  }
+
+  .pkdx-atlas-intro h1 {
+    font-size: 25px;
+  }
+
+  .pkdx-atlas-stats {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .pkdx-atlas-stats > div {
+    min-width: 0;
+    flex: 1;
+    padding-left: 12px;
+  }
+
+}
+
+
+/* BUSCADOR GLOBAL */
+
+.pkdx-searchbar {
+  position: relative;
+  max-width: 1500px;
+  margin: 18px auto 0;
+  padding: 0 30px;
+  z-index: 10;
+}
+
+.pkdx-search-field {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 8px 20px;
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--pkdx-surface, #ffffff);
+  color: var(--pkdx-text, #10182b);
+  border: 1px solid rgba(128,128,128,.15);
+  box-shadow: 0 4px 15px rgba(15,23,42,.04);
+  transition: border-color .2s ease;
+}
+
+.pkdx-search-field:focus-within {
+  border-color: var(--pkdx-accent, #1967d2);
+}
+
+.pkdx-search-field > i {
+  font-size: 17px;
+  opacity: .5;
+}
+
+#pkdx-search-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#pkdx-search-input::placeholder {
+  color: inherit;
+  opacity: .45;
+}
+
+#pkdx-search-clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: .5;
+}
+
+#pkdx-search-clear:hover {
+  background: rgba(128,128,128,.1);
+  opacity: 1;
+}
+
+#pkdx-search-results {
+  margin-top: 8px;
+  padding: 10px;
+  max-height: 380px;
+  overflow-y: auto;
+  background: var(--pkdx-surface, #ffffff);
+  color: var(--pkdx-text, #10182b);
+  border: 1px solid rgba(128,128,128,.15);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(15,23,42,.1);
+}
+
+#pkdx-search-results[hidden] {
+  display: none !important;
+}
+
+.pkdx-layout {
+  margin-top: 18px;
+}
+
+@media screen and (max-width: 850px) {
+  .pkdx-searchbar {
+    padding: 0 16px;
+  }
+}
+
+
+
+
+/* RESULTADOS DEL BUSCADOR */
+.pkdx-search-summary{padding:10px 15px;font-size:11px;font-weight:800;opacity:.6;letter-spacing:.5px}
+.pkdx-search-result{display:flex;align-items:center;gap:12px;width:100%;padding:0 15px 0 5px;border:1px solid transparent;border-radius:9px;background:transparent;color:inherit;font-family:inherit;text-align:left;cursor:pointer;transition:background .2s ease}
+.pkdx-search-result:hover{background:rgba(128,128,128,.08);border-color:rgba(128,128,128,.12)}
+.pkdx-search-result img{flex-shrink:0;width:68px;height:56px;object-fit:contain;image-rendering:pixelated}
+.pkdx-search-info{display:flex;flex:1;flex-direction:column;gap:4px}
+.pkdx-search-info strong{font-size:13px;font-weight:800}
+.pkdx-search-info small{font-size:11px;font-weight:600;opacity:.6}
+.pkdx-search-result > i{font-size:10px;opacity:.4}
