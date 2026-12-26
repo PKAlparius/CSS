@@ -141,11 +141,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
             imagen.width = 68;
             imagen.height = 56;
-imagen.loading = "lazy";
+imagen.loading = "eager";
+imagen.decoding = "async";
+imagen.alt = nombre;
 
 imagen.addEventListener("load", function () {
-  imagen.classList.add("pkdx-sprite-loaded");
-});            imagen.alt = nombre;
+
+  imagen.decode().catch(function () {}).then(function () {
+    imagen.classList.add("pkdx-sprite-loaded");
+  });
+
+});
 
 imagen.onerror = function () {
   imagen.style.visibility = "hidden";
@@ -728,143 +734,223 @@ document.documentElement.classList.add("pkdx-vista-lista");
 
 })();
 ;
+/* --- PRECARGA GLOBAL DE SPRITES --- */
+
 (function () {
 
-  const precargados = new Set();
-  const baseSprites = "https://raw.githubusercontent.com/darknesspwnsu/pokesprite-v2/main/pokemon/regular/";
+  const baseSprites =
+    "https://raw.githubusercontent.com/darknesspwnsu/pokesprite-v2/main/pokemon/regular/";
 
-  let temporizador;
-  let ciclo = 0;
+  const preparados = new Map();
 
-  function precargarCiudades() {
+  let ciudades = [];
+  let pendientes = [];
+  let trabajando = false;
 
-    const cicloActual = ++ciclo;
+  function obtenerUrls(ciudad) {
 
-    const vista = document.querySelector(
-      '[data-pkdx-view="sprites"].active'
-    );
+    const urls = new Set();
 
-    if (!vista || document.hidden) return;
+    ciudad.querySelectorAll(".pkdx-list").forEach(function (lista) {
 
-    if (navigator.connection && navigator.connection.saveData) return;
+      lista.textContent.split(/\s+-\s+/).forEach(function (nombre) {
 
-    const ciudades = Array.from(
-      document.querySelectorAll(".pkdx-card")
-    );
+        nombre = nombre.trim();
 
-    const indice = ciudades.findIndex(function (ciudad) {
-      return getComputedStyle(ciudad).display !== "none";
-    });
+        if (!nombre) return;
 
-    if (indice === -1) return;
-
-    const cercanas = [
-      ciudades[indice + 1],
-      ciudades[indice - 1],
-      ciudades[indice + 2]
-    ].filter(Boolean);
-
-    const pendientes = [];
-
-    cercanas.forEach(function (ciudad) {
-
-      ciudad.querySelectorAll(".pkdx-list").forEach(function (lista) {
-
-        lista.textContent.split(/\s+-\s+/).forEach(function (nombre) {
-
-          nombre = nombre.trim();
-
-          if (!nombre) return;
-
-          const url = baseSprites +
-            window.pkdxObtenerNombreSprite(nombre) + ".png";
-
-          if (!precargados.has(url) && !pendientes.includes(url)) {
-            pendientes.push(url);
-          }
-
-        });
+        urls.add(
+          baseSprites +
+          window.pkdxObtenerNombreSprite(nombre) +
+          ".png"
+        );
 
       });
 
     });
 
-    function cargarTanda() {
+    return Array.from(urls);
 
-      if (cicloActual !== ciclo || document.hidden) return;
+  }
 
-      if (!document.querySelector('[data-pkdx-view="sprites"].active')) return;
+  function prepararSprite(url, prioridad) {
 
-      const tanda = pendientes.splice(0, 4);
+    if (preparados.has(url)) {
+      return preparados.get(url).promesa;
+    }
 
-      if (!tanda.length) return;
+    const imagen = new Image();
 
-      Promise.all(tanda.map(function (url) {
+    imagen.fetchPriority = prioridad || "low";
+    imagen.decoding = "async";
+    imagen.src = url;
 
-        return new Promise(function (resolver) {
+    const registro = {
+      imagen: imagen,
+      listo: false,
+      promesa: null
+    };
 
-          const imagen = new Image();
+    registro.promesa = imagen.decode().then(function () {
 
-          imagen.fetchPriority = "low";
+      registro.listo = true;
 
-          imagen.onload = function () {
-            precargados.add(url);
-            resolver();
-          };
+      return true;
 
-          imagen.onerror = resolver;
+    }).catch(function () {
 
-          imagen.src = url;
+      preparados.delete(url);
 
-        });
+      return false;
 
-      })).then(function () {
+    });
 
-        if (cicloActual === ciclo) {
-          temporizador = setTimeout(cargarTanda, 250);
+    preparados.set(url, registro);
+
+    return registro.promesa;
+
+  }
+
+  window.pkdxSpritesPreparados = preparados;
+
+  function esperar(ms) {
+
+    return new Promise(function (resolver) {
+      setTimeout(resolver, ms);
+    });
+
+  }
+
+  async function precargarRegion() {
+
+    if (trabajando) return;
+
+    trabajando = true;
+
+    try {
+
+      while (pendientes.length) {
+
+        if (document.hidden) {
+          await esperar(1000);
+          continue;
         }
 
-      });
+        const tanda = pendientes.splice(0, 8);
+
+        await Promise.all(
+          tanda.map(function (url) {
+            return prepararSprite(url, "low");
+          })
+        );
+
+        await esperar(80);
+
+      }
+
+    } finally {
+
+      trabajando = false;
 
     }
 
-    cargarTanda();
+  }
+
+  function priorizarCiudad() {
+
+    const ciudad = ciudades.find(function (card) {
+      return getComputedStyle(card).display !== "none";
+    });
+
+    if (!ciudad) return;
+
+    const urls = obtenerUrls(ciudad).filter(function (url) {
+      return !preparados.has(url);
+    });
+
+    const prioritarios = new Set(urls);
+
+    pendientes = urls.concat(
+      pendientes.filter(function (url) {
+        return !prioritarios.has(url);
+      })
+    );
+
+    precargarRegion();
 
   }
 
-  function programarPrecarga() {
+  async function iniciarPrecarga() {
 
-    ciclo++;
-    clearTimeout(temporizador);
+    try {
 
-    temporizador = setTimeout(precargarCiudades, 1200);
+      ciudades = Array.from(
+        document.querySelectorAll(".pkdx-card")
+      );
 
-  }
+      const primera = ciudades.find(function (ciudad) {
+        return getComputedStyle(ciudad).display !== "none";
+      });
 
-  function iniciarPrecarga() {
+      const vistaSprites = document.querySelector(
+        '[data-pkdx-view="sprites"].active'
+      );
 
-    if (typeof window.pkdxObtenerNombreSprite !== "function") return;
+      if (primera && vistaSprites) {
+
+        await Promise.race([
+
+          Promise.all(
+            obtenerUrls(primera).map(function (url) {
+              return prepararSprite(url, "high");
+            })
+          ),
+
+          esperar(4000)
+
+        ]);
+
+      }
+
+    } finally {
+
+      document.documentElement.classList.remove(
+        "pkdx-esperando-sprites"
+      );
+
+    }
+
+    pendientes = Array.from(
+      new Set(ciudades.flatMap(obtenerUrls))
+    ).filter(function (url) {
+      return !preparados.has(url);
+    });
 
     document.addEventListener("click", function (evento) {
 
-      if (evento.target.closest(".pkdx-city-btn, [data-pkdx-view]")) {
-        programarPrecarga();
+      if (evento.target.closest(".pkdx-city-btn")) {
+        priorizarCiudad();
       }
 
     });
 
-    programarPrecarga();
+    precargarRegion();
 
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", iniciarPrecarga);
+
+    document.addEventListener(
+      "DOMContentLoaded", iniciarPrecarga
+    );
+
   } else {
+
     iniciarPrecarga();
+
   }
 
 })();
-;
 
 (function () {
   const urlPokemon = "https://raw.githubusercontent.com/AlphaTsundere/PokeList/main/Lista%20de%20Pokemon.json";
